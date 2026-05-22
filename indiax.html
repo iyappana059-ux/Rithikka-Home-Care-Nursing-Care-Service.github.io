@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rithikka Home Care Nursing Care & Service</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0d6efd;
+            --secondary-color: #198754;
+            --dark-color: #212529;
+            --light-color: #f8f9fa;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        /* Navigation Bar */
+        header {
+            background: #ffffff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(13, 110, 253, 0.1), rgba(255,255,255,1)), url('https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: #fff;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background: #0b5ed7;
+        }
+
+        /* Sections General */
+        section {
+            padding: 5rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background: var(--primary-color);
+            margin: 10px auto 0;
+        }
+
+        /* Services Section */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--light-color);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* FIXED: Pictures are now fully visible without cropping */
+        .image-container {
+            width: 100%;
+            height: 220px;
+            background-color: #eaeaea; /* Light background for full layout */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .service-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain; /* Shows full picture without cutting */
+            background: #fff;
+        }
+
+        .service-info {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .service-info h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+            color: var(--dark-color);
+        }
+
+        .service-info p {
+            font-size: 0.95rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .read-more-btn {
+            background: none;
+            border: none;
+            color: var(--primary-color);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-align: left;
+            align-self: flex-start;
+        }
+
+        /* Requirements Form Section */
+        .req-section {
+            background: var(--light-color);
+            max-width: 100%;
+        }
+
+        .req-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-text h3 {
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #fff;
+        }
+
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: contain;
+        }
+
+        /* Contact & Footer Section */
+        footer {
+            background: var(--dark-color);
+            color: #fff;
+            padding: 3rem 5% 1rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 1px solid #444;
+            padding-bottom: 2rem;
+        }
+
+        .footer-col h3 {
+            margin-bottom: 1.2rem;
+            color: var(--primary-color);
+        }
+
+        .footer-col p, .footer-col ul {
+            list-style: none;
+            color: #bbb;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col ul li i {
+            margin-right: 10px;
+            color: var(--primary-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .modal-content {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #666;
+        }
+
+        /* Floating Action Buttons */
+        .floating-buttons {
+            position: fixed;
+            bottom: 20px;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            padding: 0 20px;
+            z-index: 1500;
+            pointer-events: none;
+        }
+
+        .float-btn {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+            pointer-events: auto;
+            transition: var(--transition);
+        }
+
+        .float-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .btn-whatsapp {
+            background-color: #25D366;
+        }
+
+        .btn-call {
+            background-color: #007bff;
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            section {
+                padding: 3rem 5%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="navbar">
+            <div class="logo">Rithikka Home Care Nursing Care & Service</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#services">Services</a></li>
+                <li><a href="#requirements">Request Service</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Compassionate Care at Your Doorstep</h1>
+            <p>Professional nursing and home care services tailored to your family's needs.</p>
+            <a href="#requirements" class="btn">Book a Service</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2 class="section-title">Our Services</h2>
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <div class="image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRW52awV_SYtlFRTQ1oa6bkDJd-fkSGbdgVOQ&s" class="service-img" alt="Critical Care">
+                </div>
+                <div class="service-info">
+                    <h3>Critical Care</h3>
+                    <p>Advanced medical setup and 24/7 continuous monitoring by expert critical care professionals at home.</p>
+                    <button class="read-more-btn" onclick="openModal('Critical Care', 'Our Critical Care at home service brings intensive medical support, equipment monitoring, ventilator supervision, and highly trained ICU nurses to manage unstable or severe medical conditions safely.')">Read More</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=400&q=80" class="service-img" alt="Elder Care">
+                </div>
+                <div class="service-info">
+                    <h3>Elder Care</h3>
+                    <p>Dedicated medical assistance, routine checkups, and loving daily support for senior citizens.</p>
+                    <button class="read-more-btn" onclick="openModal('Elder Care', 'We specialize in elder care assistance, providing support with activities of daily living, medical adherence, healthy meal monitoring, vital sign tracking, and companionship for safety.')">Read More</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="image-container">
+                    <img src="https://adihomehealthcare.com/wp-content/uploads/2021/11/Baby-Care-Services-at-Home.jpeg" class="service-img" alt="Baby Care">
+                </div>
+                <div class="service-info">
+                    <h3>Baby Care</h3>
+                    <p>Expert and nurturing assistance for newborns and mothers during post-delivery phases.</p>
+                    <button class="read-more-btn" onclick="openModal('Baby Care', 'Providing reliable newborn care including monitoring baby growth milestones, feeding guidance, massage, sleep cycles management, and specialized maternal health assistance.')">Read More</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="image-container">
+                    <img src="https://icamshealthcare.in/wp-content/uploads/2025/03/nurse-assisting-patient-postoperative-care-at-home.webp" class="service-img" alt="Post Operative Care">
+                </div>
+                <div class="service-info">
+                    <h3>Post Operative Care</h3>
+                    <p>Professional recovery assistance post-surgery ensuring fast and safe therapeutic healing.</p>
+                    <button class="read-more-btn" onclick="openModal('Post Operative Care', 'Includes continuous professional wound assessments, pain management tracking, mobilization assistance, medical charting, and preventing post-surgery complications.')">Read More</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTQvIZ2ZX7ss5jiJJHhx-G7OzdVsJ02vECNAw&s" class="service-img" alt="Physiotherapy">
+                </div>
+                <div class="service-info">
+                    <h3>Physiotherapy</h3>
+                    <p>Custom physical rehabilitation and customized movement therapy in the comfort of home.</p>
+                    <button class="read-more-btn" onclick="openModal('Physiotherapy', 'Our home physiotherapy program covers neurological rehab, post-stroke recovery support, joint movement enhancement, and general mobility exercises customized per patient.')">Read More</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="image-container">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8UtzBGRsrFjImbuw2rQPDdhhmuHOhfoiUaA&s" class="service-img" alt="Care Takers">
+                </div>
+                <div class="service-info">
+                    <h3>Care Takers</h3>
+                    <p>Compassionate non-medical personal care, mobility support, and daily lifestyle assistance.</p>
+                    <button class="read-more-btn" onclick="openModal('Care Takers', 'Our compassionate caretakers handle bathing, grooming, feeding support, light housekeeping for patients, physical transfer help, and overall patient lifestyle safety.')">Read More</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="image-container">
+                    <img src="https://images.unsplash.com/photo-1666214280557-f1b5022eb634?auto=format&fit=crop&w=400&q=80" class="service-img" alt="Nursing Procedure">
+                </div>
+                <div class="service-info">
+                    <h3>Nursing Procedure</h3>
+                    <p>Skilled medical tasks including injections, IV infusions, wound dressings, and catheter management.</p>
+                    <button class="read-more-btn" onclick="openModal('Nursing Procedure', 'Professional clinical visits for precise injections, IV antibiotic administration, blood sampling, dressing changes, and specialized clinical care by certified nurses.')">Read More</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="image-container">
+                    <img src="https://www.shutterstock.com/image-photo/indian-asian-handsome-male-doctor-260nw-2596976529.jpg" class="service-img" alt="Doctor Consultation">
+                </div>
+                <div class="service-info">
+                    <h3>Doctor Consultation</h3>
+                    <p>Scheduled home diagnostic visits by experienced doctors for professional health consultations.</p>
+                    <button class="read-more-btn" onclick="openModal('Doctor Consultation', 'Skilled general physicians visit your home for health checkups, chronic disease diagnosis, prescription corrections, and expert second opinions without standard clinic queues.')">Read More</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="requirements" class="req-section">
+        <h2 class="section-title">Request Care Requirements</h2>
+        <div class="req-container">
+            <form id="careForm" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name">Your Full Name</label>
+                    <input type="text" id="name" required placeholder=" ">
+                </div>
+                <div class="form-group">
+                    <label for="phone">Contact Number</label>
+                    <input type="tel" id="phone" required placeholder=" ">
+                </div>
+                <div class="form-group">
+                    <label for="serviceType">Select Required Service</label>
+                    <select id="serviceType" required>
+                        <option value="">-- Choose a Service --</option>
+                        <option value="Critical Care">Critical Care</option>
+                        <option value="Elder Care">Elder Care</option>
+                        <option value="Baby Care">Baby Care</option>
+                        <option value="Post Operative Care">Post Operative Care</option>
+                        <option value="Physiotherapy">Physiotherapy</option>
+                        <option value="Care Takers">Care Takers</option>
+                        <option value="Nursing Procedure">Nursing Procedure</option>
+                        <option value="Doctor Consultation">Doctor Consultation</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="notes">Specific Patient Notes / Requirements</label>
+                    <textarea id="notes" rows="4" placeholder="Mention any medical history or special needs here..."></textarea>
+                </div>
+                <button type="submit" class="btn" style="width: 100%;">Submit Request</button>
+            </form>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">About Us</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Welcome to Rithikka Home Care Nursing Care & Service</h3>
+                <p>We are dedicated to providing the highest quality healthcare and support services directly in the comfort of your home. Our team of certified professionals ensures peace of mind for you and your loved ones.</p>
+                <br>
+                <h4>Message from our CEO</h4>
+                <p><i>"Our mission is to bridge the gap between clinical excellence and home comfort. We treat your family like our own, ensuring dignity, respect, and professional medical attention at every step."</i></p>
+                <p style="margin-top: 10px; font-weight: bold; color: var(--primary-color);">CEO Name: R.Bhuvaneshwari BSC Nsg,DPT,BSC psychology</p>
+            </div>
+            <div class="about-img">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS53Qz1Mtt6c6ZtnJ5Awzv54_QnSEhG9T_1oA&s" alt="Healthcare Team Logo">
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h3>Rithikka Home Care Nursing Care & Service</h3>
+                <p>Providing professional nursing and compassionate home healthcare support whenever you need it.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Contact Details</h3>
+                <ul>
+                    <li><i class="fas fa-user"></i> CEO: R.Bhuvaneshwari BSC Nsg,DPT,BSC psychology</li>
+                    <li><i class="fas fa-phone"></i> Phone:  9360300290 / 9176400290</li>
+                    <li><i class="fas fa-envelope"></i> Email: rithikkahomenursingcare@gmail.com</li>
+                    <li><i class="fas fa-map-marker-alt"></i> Location: 2/56, Kamaleeshwaran kovil Street, Chidambaram-608001 /
+                         Solai Amman Kovil Street,3rd Street, Redhills-600052</li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h3>Working Hours</h3>
+                <p>24/7 Nursing Care and Emergency Services Available</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Rithikka Home Care Nursing Care & Services. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div id="serviceModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle" style="margin-bottom: 1rem; color: var(--primary-color);">Service Name</h2>
+            <p id="modalDescription">Detailed information about the service will be loaded here dynamically.</p>
+        </div>
+    </div>
+
+    <div class="floating-buttons">
+        <a href="tel:+91 9360300290" class="float-btn btn-call" title="Call Us Now">
+            <i class="fas fa-phone"></i>
+        </a>
+        <a href="https://wa.me/+91 9360300290" target="_blank" class="float-btn btn-whatsapp" title="Chat on WhatsApp">
+            <i class="fab fa-whatsapp"></i>
+        </a>
+    </div>
+
+    <script>
+        function openModal(title, description) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDescription').innerText = description;
+            document.getElementById('serviceModal').style.display = 'flex';
+        }
+
+        /* Close function */
+        function closeModal() {
+            document.getElementById('serviceModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('serviceModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const service = document.getElementById('serviceType').value;
+
+            alert(`Thank you, ${name}!\nYour request for "${service}" has been submitted successfully.\nOur team will reach out to you shortly at ${phone}.`);
+            document.getElementById('careForm').reset();
+        }
+    </script>
+</body>
+</html>
